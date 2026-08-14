@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<title>다르미앙 웨딩홀 | 준일 ♥ 나린 결혼합니다</title>
+
+<!-- 구글 폰트: 영문/숫자는 Playfair Display, 한글 제목은 Noto Serif KR, 본문은 Noto Sans KR -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Noto+Serif+KR:wght@400;600&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+    /* ====== 이 파일에서 실제로 바꿔야 할 값들은 CTRL+F로 "★" 표시된 곳을 찾아 수정하세요 ====== */
+
+    :root {
+        --ivory: #faf6f1;
+        --card: #fffdfb;
+        --ink: #4a4038;
+        --sub: #8a7d6f;
+        --gold: #b8925a;
+        --rose: #d8b4a6;
+        --line: #e8ddd0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+        margin: 0;
+        background: var(--ivory);
+        font-family: 'Noto Sans KR', sans-serif;
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+    }
+
+    .invitation {
+        max-width: 480px;
+        margin: 0 auto;
+        background: var(--card);
+        box-shadow: 0 0 40px rgba(0,0,0,0.06);
+        overflow: hidden;
+    }
+
+    section {
+        padding: 64px 32px;
+        text-align: center;
+        border-bottom: 1px solid var(--line);
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    section.visible { opacity: 1; transform: translateY(0); }
+    section:last-of-type { border-bottom: none; }
+
+    .eyebrow {
+        font-family: 'Playfair Display', serif;
+        font-style: italic;
+        letter-spacing: 0.25em;
+        font-size: 12px;
+        color: var(--gold);
+        text-transform: uppercase;
+    }
+
+    h1, h2 {
+        font-family: 'Noto Serif KR', serif;
+        font-weight: 600;
+        margin: 0;
+    }
+
+    .divider {
+        width: 40px;
+        height: 1px;
+        background: var(--rose);
+        margin: 24px auto;
+    }
+
+    /* ---- 커버 ---- */
+    .cover {
+        padding-top: 96px;
+        padding-bottom: 96px;
+        background:
+            radial-gradient(circle at 50% 0%, rgba(216,180,166,0.18), transparent 60%),
+            var(--card);
+    }
+    .cover .names {
+        font-size: 30px;
+        line-height: 1.5;
+        margin: 20px 0 12px;
+    }
+    .cover .names .amp {
+        color: var(--rose);
+        font-family: 'Playfair Display', serif;
+        font-style: italic;
+        margin: 0 10px;
+    }
+    .cover .venue-name {
+        font-family: 'Playfair Display', serif;
+        font-style: italic;
+        color: var(--sub);
+        font-size: 15px;
+        margin-top: 4px;
+    }
+    .cover .date-line {
+        margin-top: 28px;
+        font-size: 14px;
+        color: var(--sub);
+        letter-spacing: 0.05em;
+    }
+
+    /* ---- 인사말 ---- */
+    .greeting p {
+        font-size: 15px;
+        line-height: 2;
+        color: var(--ink);
+        margin: 0;
+    }
+    .greeting .from {
+        margin-top: 28px;
+        font-size: 13.5px;
+        color: var(--sub);
+        line-height: 1.9;
+    }
+
+    /* ---- 날짜/캘린더 ---- */
+    .calendar {
+        margin: 24px auto 0;
+        max-width: 280px;
+    }
+    .calendar table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .calendar caption {
+        font-family: 'Playfair Display', serif;
+        font-style: italic;
+        font-size: 16px;
+        color: var(--gold);
+        padding-bottom: 14px;
+    }
+    .calendar th { color: var(--sub); font-weight: 400; padding: 6px 0; font-size: 12px; }
+    .calendar td { padding: 8px 0; color: var(--ink); }
+    .calendar td.today {
+        position: relative;
+        color: #fff;
+        font-weight: 600;
+    }
+    .calendar td.today span {
+        display: inline-block;
+        width: 26px; height: 26px;
+        line-height: 26px;
+        border-radius: 50%;
+        background: var(--rose);
+    }
+
+    .countdown {
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+        margin-top: 28px;
+    }
+    .countdown .box {
+        background: var(--ivory);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 12px 14px;
+        min-width: 56px;
+    }
+    .countdown .num {
+        font-family: 'Playfair Display', serif;
+        font-size: 20px;
+        color: var(--gold);
+        display: block;
+    }
+    .countdown .label { font-size: 11px; color: var(--sub); }
+
+    /* ---- 갤러리 ---- */
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        margin-top: 20px;
+    }
+    .gallery-grid .ph {
+        aspect-ratio: 3/4;
+        border-radius: 6px;
+        background: linear-gradient(135deg, #f1e4dc, #e6d3c6);
+        display: flex; align-items: center; justify-content: center;
+        color: var(--sub);
+        font-size: 20px;
+    }
+    .gallery-note { margin-top: 14px; font-size: 12px; color: var(--sub); }
+
+    /* ---- 오시는 길 ---- */
+    .venue-address {
+        margin-top: 8px;
+        font-size: 14px;
+        line-height: 1.8;
+        color: var(--sub);
+    }
+    .map-buttons {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        margin-top: 22px;
+        flex-wrap: wrap;
+    }
+    .map-buttons a, .map-buttons button {
+        font-family: inherit;
+        font-size: 13px;
+        padding: 10px 16px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: #fff;
+        color: var(--ink);
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    /* ---- 신랑신부 연락처 ---- */
+    .family-block {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 4px;
+        border-bottom: 1px dashed var(--line);
+        text-align: left;
+    }
+    .family-block:last-child { border-bottom: none; }
+    .family-block .role { font-size: 12px; color: var(--gold); letter-spacing: 0.1em; }
+    .family-block .person { font-size: 16px; margin-top: 2px; font-family: 'Noto Serif KR', serif; }
+    .family-block .parents { font-size: 12px; color: var(--sub); margin-top: 2px; }
+    .family-block .actions { display: flex; gap: 6px; }
+    .family-block .actions a {
+        width: 34px; height: 34px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        display: flex; align-items: center; justify-content: center;
+        text-decoration: none;
+        font-size: 14px;
+    }
+
+    /* ---- 마음 전하실 곳 (계좌) ---- */
+    .account-toggle {
+        margin-top: 6px;
+        background: var(--ivory);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        overflow: hidden;
+    }
+    .account-toggle summary {
+        padding: 14px 18px;
+        font-size: 14px;
+        cursor: pointer;
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: var(--ink);
+    }
+    .account-toggle summary::-webkit-details-marker { display: none; }
+    .account-toggle summary::after { content: '＋'; color: var(--sub); }
+    .account-toggle[open] summary::after { content: '－'; }
+    .account-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 18px;
+        font-size: 13px;
+        border-top: 1px solid var(--line);
+    }
+    .account-row button {
+        font-size: 12px;
+        padding: 5px 10px;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        background: #fff;
+        cursor: pointer;
+        color: var(--sub);
+    }
+    .account-row button.copied { color: var(--gold); border-color: var(--gold); }
+
+    /* ---- 공유 / RSVP ---- */
+    .share-buttons {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        margin-top: 20px;
+    }
+    .share-buttons button {
+        font-family: inherit;
+        font-size: 13px;
+        padding: 12px 20px;
+        border-radius: 999px;
+        border: none;
+        background: var(--rose);
+        color: #fff;
+        cursor: pointer;
+    }
+    .share-buttons button.secondary {
+        background: #fff;
+        color: var(--ink);
+        border: 1px solid var(--line);
+    }
+    .rsvp-note {
+        margin-top: 20px;
+        font-size: 11.5px;
+        color: var(--sub);
+        line-height: 1.7;
+        background: var(--ivory);
+        border-radius: 8px;
+        padding: 12px 16px;
+    }
+
+    footer {
+        padding: 40px 32px 56px;
+        text-align: center;
+        font-size: 11px;
+        color: var(--sub);
+        letter-spacing: 0.1em;
+    }
+</style>
+</head>
+<body>
+<div class="invitation">
+
+    <!-- ================= 커버 ================= -->
+    <section class="cover">
+        <p class="eyebrow">The Wedding Invitation</p>
+        <h1 class="names">
+            <!-- ★ 신랑/신부 이름 -->
+            준일<span class="amp">&</span>나린
+        </h1>
+        <p class="venue-name">at 다르미앙 웨딩홀, 송도</p>
+        <div class="divider"></div>
+        <!-- ★ 날짜/시간 문구 -->
+        <p class="date-line">2027. 04. 18. SON AM 11:00</p>
+    </section>
+
+    <!-- ================= 인사말 ================= -->
+    <section class="greeting">
+        <p class="eyebrow">Invitation</p>
+        <div class="divider"></div>
+        <!-- ★ 초대 문구 자유롭게 수정 -->
+        <p>
+            서로 다른 길을 걸어온 두 사람이<br>
+            이제 하나의 길을 함께 걸어가려 합니다.<br><br>
+            저희 두 사람의 새로운 시작을<br>
+            귀한 걸음 하시어 축복해 주시면<br>
+            더없는 기쁨으로 간직하겠습니다.
+        </p>
+        <p class="from">
+            <!-- ★ 부모님 성함 -->
+            박원남 · 인병숙 의 아들 박준일<br>
+            이상호 · 김경희 의 딸 이나린
+        </p>
+    </section>
+
+    <!-- ================= 날짜 / 캘린더 ================= -->
+    <section class="date">
+        <p class="eyebrow">Wedding Day</p>
+        <div class="divider"></div>
+        <div class="calendar">
+            <table>
+                <caption>2027 · April</caption>
+                <thead>
+                    <tr><th>일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+                    <tr><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td class="today"><span>14</span></td></tr>
+                    <tr><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="countdown" id="countdown">
+            <div class="box"><span class="num" id="cd-d">-</span><span class="label">DAYS</span></div>
+            <div class="box"><span class="num" id="cd-h">-</span><span class="label">HOURS</span></div>
+            <div class="box"><span class="num" id="cd-m">-</span><span class="label">MIN</span></div>
+        </div>
+    </section>
+
+    <!-- ================= 갤러리 ================= -->
+    <section class="gallery">
+        <p class="eyebrow">Our Story</p>
+        <div class="divider"></div>
+        <div class="gallery-grid">
+            <div class="ph">🤍</div><div class="ph">🤍</div><div class="ph">🤍</div>
+            <div class="ph">🤍</div><div class="ph">🤍</div><div class="ph">🤍</div>
+        </div>
+        <p class="gallery-note">★ 이 자리에 실제 사진 파일을 넣으시면 됩니다 (img 태그로 교체)</p>
+    </section>
+
+    <!-- ================= 오시는 길 ================= -->
+    <section class="location">
+        <p class="eyebrow">Location</p>
+        <div class="divider"></div>
+        <h2>다르미앙 웨딩홀</h2>
+        <!-- ★ 실제 주소로 교체 -->
+        <p class="venue-address"인천 연수구 갯벌로 12 미추홀타워 본관 A동 21층</p>
+        <div class="map-buttons">
+            <a href="https://map.kakao.com/link/search/송도 다르미앙 웨딩홀" target="_blank">카카오맵</a>
+            <a href="https://map.naver.com/v5/search/송도 다르미앙 웨딩홀" target="_blank">네이버맵</a>
+            <button onclick="copyText('인천 연수구 송도동 000-00 다르미앙 웨딩홀', this)">주소 복사</button>
+        </div>
+    </section>
+
+    <!-- ================= 연락처 ================= -->
+    <section class="contact">
+        <p class="eyebrow">Contact</p>
+        <div class="divider"></div>
+        <div class="family-block">
+            <div>
+                <div class="role">GROOM</div>
+                <!-- ★ 신랑측 이름/부모님 -->
+                <div class="person">박준일</div>
+                <div class="parents">박원남 · 인병숙 의 차남</div>
+            </div>
+            <div class="actions">
+                <a href="tel:01000000000" title="전화">📞</a>
+                <a href="sms:01000000000" title="문자">💬</a>
+            </div>
+        </div>
+        <div class="family-block">
+            <div>
+                <div class="role">BRIDE</div>
+                <!-- ★ 신부측 이름/부모님 -->
+                <div class="person">이나린</div>
+                <div class="parents">이상호 · 김경희 의 차녀</div>
+            </div>
+            <div class="actions">
+                <a href="tel:01000000000" title="전화">📞</a>
+                <a href="sms:01000000000" title="문자">💬</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 마음 전하실 곳 ================= -->
+    <section class="account">
+        <p class="eyebrow">Gift</p>
+        <div class="divider"></div>
+        <details class="account-toggle">
+            <summary>신랑측 계좌번호 보기</summary>
+            <!-- ★ 실제 계좌번호로 교체 -->
+            <div class="account-row">
+                <span>박원남(부) 국민은행 000000-00-000000</span>
+                <button onclick="copyText('000000-00-000000', this)">복사</button>
+            </div>
+            <div class="account-row">
+                <span>박준일(본인) 신한은행 000-000-000000</span>
+                <button onclick="copyText('000-000-000000', this)">복사</button>
+            </div>
+        </details>
+        <details class="account-toggle" style="margin-top:10px;">
+            <summary>신부측 계좌번호 보기</summary>
+            <div class="account-row">
+                <span>이상호(부) 우리은행 0000-000-000000</span>
+                <button onclick="copyText('0000-000-000000', this)">복사</button>
+            </div>
+            <div class="account-row">
+                <span>이나린(본인) 카카오뱅크 0000-00-0000000</span>
+                <button onclick="copyText('0000-00-0000000', this)">복사</button>
+            </div>
+        </details>
+    </section>
+
+    <!-- ================= 공유 / RSVP ================= -->
+    <section class="share">
+        <p class="eyebrow">Share</p>
+        <div class="divider"></div>
+        <div class="share-buttons">
+            <button onclick="shareLink()">청첩장 공유하기</button>
+            <button class="secondary" onclick="copyText(location.href, this)">링크 복사</button>
+        </div>
+        <p class="rsvp-note">
+            ★ 참석 여부 응답이나 방명록 기능은 지금 이 파일(정적 페이지)만으로는 만들 수 없고,
+            로그인/데이터 저장이 가능한 서버(Firebase 등)를 연결해야 추가할 수 있습니다.
+            지금은 공유하기 정도만 동작합니다.
+        </p>
+    </section>
+
+    <footer>
+        DARMIANG WEDDING HALL · SONGDO
+    </footer>
+</div>
+
+<script>
+    // ---- 스크롤하면 섹션이 서서히 나타나는 효과 ----
+    const sections = document.querySelectorAll('section');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+    }, { threshold: 0.15 });
+    sections.forEach(s => observer.observe(s));
+
+    // ---- 디데이 카운트다운 ----
+    // ★ 실제 결혼식 날짜/시간으로 바꾸세요 (년, 월-1, 일, 시, 분)
+    const weddingDate = new Date(2026, 10, 14, 14, 0, 0);
+
+    function updateCountdown() {
+        const now = new Date();
+        const diff = weddingDate - now;
+        if (diff <= 0) {
+            document.getElementById('cd-d').textContent = '0';
+            document.getElementById('cd-h').textContent = '0';
+            document.getElementById('cd-m').textContent = '0';
+            return;
+        }
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const m = Math.floor((diff / (1000 * 60)) % 60);
+        document.getElementById('cd-d').textContent = d;
+        document.getElementById('cd-h').textContent = h;
+        document.getElementById('cd-m').textContent = m;
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000 * 30);
+
+    // ---- 복사 버튼 ----
+    function copyText(text, btn) {
+        navigator.clipboard.writeText(text).then(() => {
+            const original = btn.textContent;
+            btn.textContent = '복사됨!';
+            btn.classList.add('copied');
+            setTimeout(() => {
+                btn.textContent = original;
+                btn.classList.remove('copied');
+            }, 1500);
+        });
+    }
+
+    // ---- 공유하기 (모바일에서는 공유 시트, 아니면 링크 복사로 대체) ----
+    function shareLink() {
+        if (navigator.share) {
+            navigator.share({
+                title: '민준 ♥ 서연 결혼합니다',
+                text: '저희 결혼식에 초대합니다 - 다르미앙 웨딩홀',
+                url: location.href
+            });
+        } else {
+            navigator.clipboard.writeText(location.href);
+            alert('링크가 복사되었습니다.');
+        }
+    }
+</script>
+</body>
+</html>
