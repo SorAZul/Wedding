@@ -362,9 +362,11 @@
                     <tr><th>일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th></tr>
                 </thead>
                 <tbody>
-                    <tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
-                    <tr><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td class="today"><span>14</span></td></tr>
-                    <tr><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td></tr>
+                    <tr><td>28</td><td>29</td><td>30</td><td>31</td><td>1</td><td>2</td><td>3</td></tr>
+                    <tr><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+                    <tr><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td></tr>
+                    <tr><td class="today"><span>14</span></td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td></tr>
+                    <tr><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>1</td></tr>
                 </tbody>
             </table>
         </div>
@@ -491,7 +493,7 @@
 
     // ---- 디데이 카운트다운 ----
     // ★ 실제 결혼식 날짜/시간으로 바꾸세요 (년, 월-1, 일, 시, 분)
-    const weddingDate = new Date(2026, 10, 14, 14, 0, 0);
+    const weddingDate = new Date(2027, 04, 18, 11, 0, 0);
 
     function updateCountdown() {
         const now = new Date();
@@ -529,7 +531,7 @@
     function shareLink() {
         if (navigator.share) {
             navigator.share({
-                title: '민준 ♥ 서연 결혼합니다',
+                title: '준일 ♥ 나린 결혼합니다',
                 text: '저희 결혼식에 초대합니다 - 다르미앙 웨딩홀',
                 url: location.href
             });
